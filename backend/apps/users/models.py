@@ -5,6 +5,7 @@ from django.contrib.auth.models import AbstractBaseUser
 class User(AbstractBaseUser):
     id = models.UUIDField(primary_key=True, default=uuid4, blank=True, editable=False)
     email = models.EmailField(unique=True, max_length=120)
+    profile_img = models.ImageField(upload_to='user_profiles/')
     
     class Meta:
         ordering = ['name', 'last_name', 'email']

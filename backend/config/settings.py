@@ -51,13 +51,15 @@ INSTALLED_APPS = [
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
+    'corsheaders',
     # Local apps
-    get_app_config('authentification'),
+    get_app_config('authentication'),
     get_app_config('tasks'),
     get_app_config('users')
 ]
 
 MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -146,11 +148,10 @@ REST_FRAMEWORK = {
         'rest_framework.renderers.JSONRenderer',
     ],
     'DEFAULT_PARSER_CLASSES': [
-        'rest_framwork.parsers.JSONParser'
+        'rest_framework.parsers.JSONParser'
     ],
     'DEFAULT_AUTHENTIFICATION_CLASSES': [
-        'rest_framework.authentification.SessionAuthentification',
-        'rest_framework.authentification.TokenAuthentification',
+        'apps.authentication.authentication.CookieJWTAuthentication'
     ],
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated'

@@ -5,7 +5,7 @@ from django.conf import settings
 class TaskList(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid4, editable=False, blank=True)
     title = models.CharField(max_length=200)
-    created_by = models.ForeignKey(settings.AUTH_USEE_MODEL, on_delete=models.CASCADE, related_name='tasklists')
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tasklists')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(blank=True)
     

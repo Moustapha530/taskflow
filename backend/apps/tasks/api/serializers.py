@@ -12,9 +12,11 @@ class TaskSerializer(serializers.ModelSerializer):
 class TaskListSerializer(serializers.ModelSerializer):
     class Meta:
         model = TaskList
-        fields = '__all__'
+        fields = ['id', 'title', 'created_at', 'updated_at']
         read_only_fields = ['id', 'created_at', 'updated_at']
-        exclude_fields = ['created_by']
         
     def create(self, validated_data: dict[str, Any]) -> TaskList:
-        return TaskList.objects.create(created_by=self.context['request'].user, *validated_data)
+        return TaskList.objects.create(
+            created_by=self.context['request'].user,
+            **validated_data,
+        )

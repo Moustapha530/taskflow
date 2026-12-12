@@ -7,7 +7,7 @@ class TaskList(models.Model):
     title = models.CharField(max_length=200)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tasklists')
     created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(blank=True)
+    updated_at = models.DateTimeField(auto_now=True, blank=True)
     
     class Meta:
         ordering = ['title', '-created_at', '-updated_at']
@@ -18,14 +18,9 @@ class TaskList(models.Model):
             )
         ]
         
-    def save(self, *args, **kwargs) -> None:
-        if not self.id:
-            self.id = uuid4()
-    
-        super().save(*args, **kwargs)
-        
     def __str__(self) -> str:
         return f'{self.title} : {self.id}'
+        
         
 class Task(models.Model):
     class Status(models.TextChoices):
@@ -44,11 +39,6 @@ class Task(models.Model):
     class Meta:
         ordering = ['-created_at', 'title']
     
-    def save(self, *args, **kwargs) -> None:
-        if not self.id:
-            self.id = uuid4()
-            
-        super().save(*args, **kwargs)
     
     def __str__(self) -> str:
         return f'{self.title} : {self.id}'

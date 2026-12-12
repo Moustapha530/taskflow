@@ -27,7 +27,7 @@ class LoginView(APIView):
     permission_classes = [AllowAny]
     
     def post(self, request: Request) -> Response:
-        user = authenticate(request, username=request.data['username'], password=request.data['password'])
+        user = authenticate(request, email=request.data['email'], password=request.data['password'])
         if user:
             login(request, user)
             

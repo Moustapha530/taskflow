@@ -18,7 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 
 urlpatterns = [
-    path('api/auth/', include('apps.authentication.urls')),
+    path('api/auth/', include('apps.authentication.api.urls')),
     path('api/', include('apps.tasks.urls')),
-    path('api/users', include('apps.users.urls'))
+    path('api/users', include('apps.users.api.urls'))
 ]

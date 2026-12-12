@@ -1,5 +1,5 @@
 from django.urls import path
-from .api.views import LoginView, LogoutView, RegisterView
+from .views import LoginView, LogoutView, RegisterView
 
 app_name = 'auth'
 urlpatterns = [
